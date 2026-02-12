@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+    function ProfileCard({ name, job, age }) {
+  return (
+    <div className="bg-white p-4 rounded-lg shadow-md mb-4">
+      <h2 className="text-xl font-bold">{name}</h2>
+      <p className="text-gray-600">{job}</p>
+      <p>Age: {age}</p>
+      {age >= 18 ? (
+        <p className="text-green-500">Adult</p>
+      ) : (
+        <p className="text-red-500">Minor</p>
+      )}
+    </div>
+  )
+}
+
+const users = [
+  { name: "John Doe", job: "Software Engineer", age: 30 },
+  { name: "Jane Smith", job: "Graphic Designer", age: 17 },
+  { name: "Mike Johnson", job: "UX Designer", age: 25 },
+  { name: "Emma Brown", job: "Student", age: 16 },
+  { name: "Alice Green", job: "Data Scientist", age: 28 },
+  { name: "Bob White", job: "Marketing Specialist", age: 22 },
+  { name: "Charlie Black", job: "Product Manager", age: 35 },
+  { name: "Diana Blue", job: "ass", age: 15 },
+  { name: "Eve Yellow", job: "HR Manager", age: 40 },
+  { name: "Frank Red", job: "Sales Representative", age: 18 },
+]
+
+function App() {
+  return (
+    <div className="container mx-auto p-4">
+      {users.map((user, index) => (
+        <ProfileCard
+          key={index}
+          name={user.name}
+          job={user.job}
+          age={user.age}
+        />
+      ))}
+    </div>
+  )
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"))
+root.render(<App />)
+</script>
+</body>
+</html>
